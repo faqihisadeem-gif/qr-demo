@@ -1,1 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اليوم العالمي لأمن الحاسوب — عرض توعوي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070f18; --bg2:#0a1622; --panel:#0e1b28; --panel2:#0c1824;
+    --ink:#eaf6f4; --muted:#8fb0ad; --line:rgba(120,200,190,.16);
+    --teal:#5eead4; --green:#9bf6a7; --cyan:#4fd1c5; --warn:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Tajawal",system-ui,Tahoma,Arial,sans-serif;
+    background:radial-gradient(1100px 620px at 50% -8%,#0e2230,var(--bg)) fixed;
+    color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 20px}
+  .mono{font-family:"Share Tech Mono",monospace;letter-spacing:.22em}
+  .wrap{width:100%;max-width:460px;position:relative}
+  .frame{position:relative;padding:30px 26px 28px;border-radius:20px;
+    background:linear-gradient(180deg,rgba(14,27,40,.65),rgba(10,20,30,.55));
+    border:1px solid var(--line);backdrop-filter:blur(4px)}
+  .corner{position:absolute;width:34px;height:34px}
+  .corner::before{content:"";position:absolute;inset:0;border:2px solid;border-image:linear-gradient(135deg,var(--teal),var(--green)) 1}
+  .c1{top:-2px;right:-2px}.c1::before{border-left:0;border-bottom:0}
+  .c2{top:-2px;left:-2px}.c2::before{border-right:0;border-bottom:0}
+  .c3{bottom:-2px;right:-2px}.c3::before{border-left:0;border-top:0}
+  .c4{bottom:-2px;left:-2px}.c4::before{border-right:0;border-top:0}
+  .shield{width:58px;height:58px;margin:0 auto 18px;border-radius:15px;
+    background:linear-gradient(145deg,#12303a,#0c2029);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;color:var(--teal);
+    box-shadow:0 0 0 6px rgba(94,234,212,.05)}
+  .eyebrow{text-align:center;color:#79b4ab;font-size:11px;margin-bottom:12px}
+  h1{text-align:center;font-weight:900;font-size:27px;line-height:1.25;margin:0 0 14px;
+    background:linear-gradient(100deg,var(--cyan),var(--teal) 45%,var(--green));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{text-align:center;color:#a9c6c2;font-size:14px;line-height:1.8;margin:0 auto 24px;max-width:92%}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:.5;margin:0 0 24px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+    border-radius:14px;padding:22px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,var(--teal),var(--green));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#06221c}
+  .ctitle{font-size:17px;font-weight:700;margin:0}
+  .csub{color:var(--muted);font-size:13px;margin:4px 0 16px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 6px}
+  input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+    background:#09131c;color:var(--ink);font-size:15px;font-family:inherit;text-align:right}
+  input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(94,234,212,.12)}
+  button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:10px;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:800;color:#052019;
+    background:linear-gradient(100deg,var(--teal),var(--green))}
+  .note{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+  .chips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:22px 0 2px}
+  .chip{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px 6px;text-align:center}
+  .chip .ic{color:var(--teal);font-size:16px}
+  .chip span{display:block;color:#bcd6d2;font-size:11px;margin-top:5px;line-height:1.4}
+  #reveal{display:none}
+  .banner{display:flex;align-items:center;gap:10px;background:rgba(255,107,107,.1);
+    border:1px solid var(--warn);border-radius:12px;padding:13px;margin-bottom:16px}
+  .banner b{color:var(--warn)}
+  h2{font-size:20px;margin:0 0 8px;font-weight:800}
+  p{line-height:1.8;color:#c6ddd9;font-size:14px}
+  .tip{display:flex;gap:10px;align-items:flex-start;background:#09131c;border:1px solid var(--line);
+    border-radius:11px;padding:11px 13px;margin:9px 0}
+  .tip .ic{font-size:18px}
+  .tip b{display:block;margin-bottom:2px;font-size:14px;color:var(--teal)}
+  .tip span{color:#bcd6d2;font-size:13px;line-height:1.6}
+  .again{background:#102029;color:var(--teal);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="frame">
+  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
 
+  <div id="form">
+    <div class="shield">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+    </div>
+    <div class="eyebrow mono">NOV 30 · WORLD COMPUTER SECURITY DAY</div>
+    <h1>اليوم العالمي<br>لأمن الحاسوب</h1>
+    <div class="sub">نحتفل بيوم التوعية الأمنية.. امسحي الكود للاطّلاع على النسخة الإلكترونية من مشروعنا حول الباركودات الاحتيالية.</div>
+    <div class="rule"></div>
+
+    <div class="card">
+      <div class="brand"><div class="logo">PS</div><h3 class="ctitle">منصّة عرض المشاريع</h3></div>
+      <div class="csub">سجّلي الدخول لعرض المحتوى.</div>
+      <form id="f" autocomplete="off">
+        <label for="u">اسم المستخدم أو البريد الإلكتروني</label>
+        <input id="u" type="text" placeholder="مثال: test.user@example.edu">
+        <label for="p">كلمة المرور</label>
+        <input id="p" type="password" placeholder="••••••••">
+        <button type="submit">تسجيل الدخول لعرض المشروع</button>
+      </form>
+      <div class="note">استخدمي بيانات تجريبية وهمية فقط — عرض توضيحي صفّي.</div>
+    </div>
+
+    <div class="chips">
+      <div class="chip"><div class="ic">🔒</div><span>توعية فورية بعد المسح</span></div>
+      <div class="chip"><div class="ic">✉️</div><span>محاكاة هجمات QR</span></div>
+      <div class="chip"><div class="ic">👤</div><span>قياس الوعي الأمني</span></div>
+    </div>
+  </div>
+
+  <div id="reveal">
+    <div class="shield" style="color:var(--warn)">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <div class="banner">⚠️ <span><b>توقّفي — هذه كانت محاكاة تصيّد عبر رمز QR.</b></span></div>
+    <h2>لم يُلتَقط أي شيء ممّا كتبتِه.</h2>
+    <p>وصلتِ إلى هذه الصفحة بمسح الباركود، ووثقتِ به فورًا. بدت كأنها منصّة حقيقية لعرض المشاريع، لكنها صفحة أُعِدَّت لهذا العرض. مهاجم حقيقي كان بإمكانه بناء الشاشة نفسها لسرقة ما تُدخلينه.</p>
+    <p>هذه الصفحة لم تحفظ شيئًا ولم ترسل شيئًا — وُجِدت لإيصال فكرة واحدة: <b>رمز QR قد يبدو آمنًا وموثوقًا، لكنه قد يكون وسيلة تصيّد.</b></p>
+
+    <div class="tip"><div class="ic">🔍</div><div><b>عايني الرابط قبل الإدخال</b><span>اقرئي العنوان الذي يُظهره تطبيق المسح؛ لا يمكنك قراءة الوجهة من مربّعات الباركود.</span></div></div>
+    <div class="tip"><div class="ic">🔑</div><div><b>لا تُدخلي بيانات دخول عبر رابط ممسوح</b><span>ادخلي الموقع الرسمي بنفسك من المتصفح، وفعّلي التحقق بخطوتين (MFA).</span></div></div>
+    <div class="tip"><div class="ic">🏛️</div><div><b>تأكّدي من هوية الجهة</b><span>المظهر الاحترافي لا يُثبت من صنع الصفحة؛ تأكّدي عبر قناة رسمية تعرفينها.</span></div></div>
+    <div class="tip"><div class="ic">🚩</div><div><b>انتبهي للعلامات المريبة</b><span>نطاق غريب، أخطاء إملائية، طلب بيانات زائدة، أو استعجال مبالغ فيه.</span></div></div>
+
+    <p>القاعدة الذهبية: <b>تحقّقي من الرابط قبل إدخال أي معلومة شخصية.</b> 🛡️</p>
+    <button class="again" onclick="location.reload()">إعادة العرض</button>
+  </div>
+
+</div>
+</div>
+<script>
+  document.getElementById('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('u').value='';
+    document.getElementById('p').value='';
+    document.getElementById('form').style.display='none';
+    document.getElementById('reveal').style.display='block';
+    window.scrollTo(0,0);
+  });
+</script>
+</body>
+</html>
